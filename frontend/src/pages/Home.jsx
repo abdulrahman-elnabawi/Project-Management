@@ -16,13 +16,13 @@ function Home() {
       </p>
       <div className="space-x-4">
         <a
-          href="/register"
+          href="/Register"
           className="inline-block bg-white text-indigo-700 font-semibold px-8 py-3 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105"
         >
           Get Started Free
         </a>
         <a
-          href="/login"
+          href="/Login"
           className="inline-block border border-white px-8 py-3 rounded-lg hover:bg-white hover:text-indigo-700 transition transform hover:scale-105"
         >
           Login
@@ -95,7 +95,7 @@ function Home() {
         projects.
       </p>
       <a
-        href="/register"
+        href="/Register"
         className="bg-white text-indigo-700 font-semibold px-10 py-4 rounded-lg shadow-lg hover:bg-gray-100 transition transform hover:scale-105"
       >
         Create an Account
