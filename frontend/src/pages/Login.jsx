@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import api from "../axios";
 
 export default function Login() {
@@ -7,6 +7,7 @@ export default function Login() {
     const[password,setPassword]=useState("");
     const [message, setMessage] = useState("");
     const [loading, setLoading] = useState(false);
+    const navegate  = useNavigate();
     const handleSubmit=async (e)=>{
         e.preventDefault();
         setLoading(true);
@@ -21,9 +22,9 @@ export default function Login() {
               const token = response.data.token;
               localStorage.setItem('token', token);
               setMessage(response.data.message);
-            
+              navegate("/Dashboard");
         }
-      
+    
 
         catch (error) {
             if(error.response && error.response.data.message){

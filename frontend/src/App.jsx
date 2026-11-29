@@ -4,6 +4,7 @@ import Navbar from "./components/Navbar";
 import Login from "./pages/Login";
 import Register from "./pages/Register";
 import Dashboard from "./pages/Dashboard";
+import ProtectedRoute from "./components/ProtectedRoute";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -11,11 +12,13 @@ function Layout() {
   return (
     <>
      {showNavbar && <Navbar /> } 
+     {/*public Routes */}
       <Routes> 
         <Route path="/" element={<Home />} />
         <Route path="/Login" element={<Login />} />
         <Route path="/Register" element={<Register />} />
-        <Route path="/Dashboard" element={<Dashboard />} />
+        {/*protected Routes */}
+        <Route path="/Dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
       </Routes>
 
     </>
