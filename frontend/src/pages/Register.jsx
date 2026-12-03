@@ -26,7 +26,7 @@ export default function Register() {
             });
           const token = response.data.token;
             localStorage.setItem("token", token);
-              navigate('/login');
+              navigate('/Login');
          
         }
       

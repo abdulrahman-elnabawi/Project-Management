@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
 import {
   FiHome,
   FiUser,
@@ -12,6 +12,7 @@ import {
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const navigate = useNavigate();
 
   // Collapse sidebar by default on smaller screens
   useEffect(() => {
@@ -19,6 +20,12 @@ export default function DashboardLayout({ children }) {
       setSidebarOpen(false);
     }
   }, []);
+
+const handleLogout = () => {
+
+    localStorage.removeItem("token");
+    navigate("/Login");
+  };
 
   return (
     <div className="flex h-screen bg-gray-100">
@@ -36,7 +43,7 @@ export default function DashboardLayout({ children }) {
         {/* Menu */}
         <nav className="flex-1 p-4 space-y-2 text-sm font-medium">
           <NavLink
-            to="/dashboard"
+            to="/Dashboard"
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-md px-3 py-2 transition ${
                 isActive
@@ -50,7 +57,7 @@ export default function DashboardLayout({ children }) {
           </NavLink>
 
           <NavLink
-            to="/projects"
+            to="/Projects"
             className={({ isActive }) =>
               `flex items-center gap-3 rounded-md px-3 py-2 transition ${
                 isActive
@@ -80,7 +87,7 @@ export default function DashboardLayout({ children }) {
 
         {/* Footer */}
         <div className="p-4">
-          <button className="w-full flex items-center gap-3 text-sm text-gray-700 hover:text-red-500">
+          <button onClick={handleLogout} className="w-full flex items-center gap-3 text-sm text-gray-700 hover:text-red-500">
             <FiLogOut />
             {sidebarOpen && "Logout"}
           </button>
@@ -128,7 +135,7 @@ export default function DashboardLayout({ children }) {
             {/* Dropdown */}
             {dropdownOpen && (
               <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-2">
-                <button className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center gap-2">
+                <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center gap-2">
                   <FiLogOut /> Logout
                 </button>
               </div>
