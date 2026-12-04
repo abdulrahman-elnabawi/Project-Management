@@ -2,10 +2,13 @@
 import React,{ useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout.jsx";
 import api from "../axios.js";
+import { Link } from "react-router-dom";
+
 
 export default function Projects() {
     const [Project, setProject] = useState([]);
     const [loading, setLoading] = useState(true);
+  
 
     useEffect(() => {
         const fetchProject = async () => {
@@ -17,17 +20,47 @@ export default function Projects() {
                 console.error("Error fetching Project:", error);
             } finally { 
                 setLoading(false);
-                
+
             }
         };
  
         fetchProject();
     }, []);
 
+
+    // Delete Project
+    const handleDelete = async (id) => {
+        if (window.confirm("Are you sure you want to delete this project?")) {
+            try {
+                const token = localStorage.getItem("token");
+                await api.delete(`/project/${id}`, {
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                    },
+                });
+                // Remove the deleted project from the state
+                setProject(Project.filter((Project) => Project.id !== id));
+                console.log("Project deleted successfully!");
+            } catch (error) {
+                console.error("Error deleting project:", error);
+                alert("Error deleting project. Please try again.");
+            }
+        }
+    };
+
   return (
     <DashboardLayout>
       <div className="p-6 bg-gray-50 min-h-screen">
         <h1 className="text-2xl font-semibold text-gray-800 mb-6">Project</h1>
+        <div className="flex justify-end mb-6">
+  <Link
+    to="/Projects/Add"
+    className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-all duration-300 hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5"
+  >
+    Add New Project
+    <span>+</span>
+  </Link>
+</div>
        { loading ?   (<p className="text-gray-600">Loading Project...</p>) : 
         Project.length === 0 ? (
           <p className="text-gray-600">No Project found.</p>
@@ -71,10 +104,10 @@ export default function Projects() {
                   <button className="px-3 py-1 bg-blue-500 text-white text-sm rounded hover:bg-blue-600 transition">
                     View
                   </button>
-                  <button className="px-3 py-1 bg-yellow-400 text-white text-sm rounded hover:bg-yellow-500 transition">
+                  <Link to={`/Projects/Edit/${Project.id}`} className="px-3 py-1 bg-yellow-400 text-white text-sm rounded hover:bg-yellow-500 transition">
                     Edit
-                  </button>
-                  <button className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition">
+                  </Link>
+                  <button onClick={()=>handleDelete(Project.id)} className="px-3 py-1 bg-red-500 text-white text-sm rounded hover:bg-red-600 transition">
                     Delete
                   </button>
                 </td>

@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard";
 import Projects from "./pages/Projects";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddProject from "./pages/AddProject";
+import EditProject from "./pages/EditProject";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -39,7 +40,12 @@ function Layout() {
        </ProtectedRoute>} />
 
 
-
+   {/* Edit Project Route */}
+    <Route path='/Projects/Edit/:id'
+       element={
+       <ProtectedRoute>
+        <EditProject />
+       </ProtectedRoute>} />
      </Routes>
 
 

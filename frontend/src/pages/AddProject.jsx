@@ -24,15 +24,15 @@ const handlesubmit = async (e)=>{
                 'Authorization': `Bearer ${token}`
             }
         });
-        alert("Project added successfully!");
+        alert("Project Added successfully!");
        
        navigate("/Projects"); 
         
-        // Handle successful submission (e.g., redirect or show success message)
+      
     } catch (error) {
         console.error("Error adding project:", error);
        alert("Error adding project. Please try again.");
-        // Handle error (e.g., show error message)
+       
     }
     finally {
         setLoading(false);
