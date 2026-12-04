@@ -3,6 +3,7 @@ import React,{ useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout.jsx";
 import api from "../axios.js";
 import { Link } from "react-router-dom";
+import toast from "react-hot-toast";
 
 
 export default function Projects() {
@@ -40,10 +41,10 @@ export default function Projects() {
                 });
                 // Remove the deleted project from the state
                 setProject(Project.filter((Project) => Project.id !== id));
-                console.log("Project deleted successfully!");
+                toast.success("Project deleted successfully!");
             } catch (error) {
                 console.error("Error deleting project:", error);
-                alert("Error deleting project. Please try again.");
+                toast.error("Error deleting project. Please try again.");
             }
         }
     };

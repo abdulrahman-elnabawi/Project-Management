@@ -8,6 +8,7 @@ import Projects from "./pages/Projects";
 import ProtectedRoute from "./components/ProtectedRoute";
 import AddProject from "./pages/AddProject";
 import EditProject from "./pages/EditProject";
+import { Toaster } from "react-hot-toast";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -57,10 +58,16 @@ function Layout() {
 } 
 function App() {      
 return (
-<Router>
-  <Layout />
-</Router>
+  <>
+  <Toaster
+        position="top-center"
+        reverseOrder={false}
+      />
 
+      {<Router>
+  <Layout />
+</Router>}
+</>
   );
 
 }

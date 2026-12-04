@@ -2,6 +2,7 @@ import { useState,useEffect } from "react";
 import api from "../axios.js";
 import { useNavigate, useParams } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
+import toast from "react-hot-toast";
 
 export default function EditProject() {
     const { id } = useParams();
@@ -28,7 +29,7 @@ export default function EditProject() {
         }
         catch (error) {
             console.error("Error fetching project:", error);
-            alert("Error fetching project. Please try again.");
+            toast.error("Error fetching project. Please try again.");
         }
         
     };
@@ -52,13 +53,13 @@ const handleupdate = async (e)=>{
                 'Authorization': `Bearer ${token}`
             }
         });
-        alert("Project updated successfully!");
+        toast.success("Project updated successfully!");
        
        navigate("/Projects"); 
         
     } catch (error) {
         console.error("Error updating project:", error);
-       alert("Error updating project. Please try again.");
+       toast.error("Error updating project. Please try again.");
     }
     finally {
         setLoading(false);

@@ -2,6 +2,7 @@ import { useState,useEffect } from "react";
 import api from "../axios.js";
 import { useNavigate } from "react-router-dom";
 import DashboardLayout from "../components/DashboardLayout";
+import toast from "react-hot-toast";
 
 export default function AddProject() {
   const [title,setTitle] = useState("");
@@ -24,14 +25,14 @@ const handlesubmit = async (e)=>{
                 'Authorization': `Bearer ${token}`
             }
         });
-        alert("Project Added successfully!");
+        toast.success("Project Added successfully!");
        
        navigate("/Projects"); 
         
       
     } catch (error) {
         console.error("Error adding project:", error);
-       alert("Error adding project. Please try again.");
+       toast.error("Error adding project. Please try again.");
        
     }
     finally {
