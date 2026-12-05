@@ -27,27 +27,58 @@ export default function Projects() {
  
         fetchProject();
     }, []);
-
-
     // Delete Project
-    const handleDelete = async (id) => {
-        if (window.confirm("Are you sure you want to delete this project?")) {
-            try {
-                const token = localStorage.getItem("token");
-                await api.delete(`/project/${id}`, {
-                    headers: {
-                        Authorization: `Bearer ${token}`,
-                    },
-                });
-                // Remove the deleted project from the state
-                setProject(Project.filter((Project) => Project.id !== id));
-                toast.success("Project deleted successfully!");
-            } catch (error) {
-                console.error("Error deleting project:", error);
-                toast.error("Error deleting project. Please try again.");
-            }
-        }
-    };
+  const handleDelete = async (id) => {
+    toast.custom((t) => (
+        <div className="w-96 rounded-xl bg-white p-5 shadow-2xl border">
+            <h3 className="text-lg font-semibold text-gray-800">
+                Delete Task?
+            </h3>
+
+            <p className="mt-2 text-sm text-gray-600">
+                Are you sure you want to delete this task?
+            </p>
+
+            <div className="mt-5 flex justify-end gap-3">
+                <button
+                    onClick={() => toast.dismiss(t.id)}
+                    className="rounded-lg border border-gray-300 px-4 py-2 text-gray-700 hover:bg-gray-100"
+                >
+                    Cancel
+                </button>
+
+                <button
+                    onClick={async () => {
+                        toast.dismiss(t.id);
+
+                        try {
+                            const token = localStorage.getItem("token");
+
+                            await api.delete(`/task/${id}`, {
+                                headers: {
+                                    Authorization: `Bearer ${token}`,
+                                },
+                            });
+
+                            setTasks(
+                                Tasks.filter((task) => task.id !== id)
+                            );
+
+                            toast.success("Task deleted successfully! 🎉");
+                        } catch (error) {
+                            console.error("Error deleting task:", error);
+                            toast.error("Error deleting task. Please try again.");
+                        }
+                    }}
+                    className="rounded-lg bg-red-600 px-4 py-2 text-white hover:bg-red-700"
+                >
+                    Delete
+                </button>
+            </div>
+        </div>
+    ));
+};
+
 
   return (
     <DashboardLayout>

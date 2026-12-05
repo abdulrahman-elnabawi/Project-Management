@@ -9,6 +9,9 @@ import ProtectedRoute from "./components/ProtectedRoute";
 import AddProject from "./pages/AddProject";
 import EditProject from "./pages/EditProject";
 import { Toaster } from "react-hot-toast";
+import Tasks from "./pages/Tasks";
+import AddTask from "./pages/AddTask";
+import EditTask from "./pages/EditTask";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -17,42 +20,65 @@ function Layout() {
     <>
      {showNavbar && <Navbar /> } 
      {/*public Routes */}
-      <Routes> 
-        <Route path="/" element={<Home />} />
-        <Route path="/Login" element={<Login />} />
-        <Route path="/Register" element={<Register />} />
-        {/*protected Routes */}
-        <Route path="/Dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
-      
-    {/* Projects Route */}
-      <Route path='/Projects'
+     <Routes> 
+              <Route path="/" element={<Home />} />
+              <Route path="/Login" element={<Login />} />
+              <Route path="/Register" element={<Register />} />
+              {/*protected Routes */}
+              <Route path="/Dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
+            
+            {/* Projects Route */}
+            <Route path='/Projects'
+            element={
+            <ProtectedRoute>
+              <Projects />
+            </ProtectedRoute>} />
+
+
+            
+          {/* Add Project Route */}
+              <Route path='/Projects/Add'
+            element={
+            <ProtectedRoute>
+              <AddProject />
+            </ProtectedRoute>} />
+
+
+        {/* Edit Project Route */}
+          <Route path='/Projects/Edit/:id'
+            element={
+            <ProtectedRoute>
+              <EditProject />
+            </ProtectedRoute>} />
+
+{/* Tasks Route */}
+ <Route path='/Tasks'
        element={
        <ProtectedRoute>
-        <Projects />
+        <Tasks />
        </ProtectedRoute>} />
 
-
-       
-     {/* Add Project Route */}
-        <Route path='/Projects/Add'
-       element={
-       <ProtectedRoute>
-        <AddProject />
-       </ProtectedRoute>} />
+{/*Add Tasks Route */}
+        <Route path='/Tasks/Add'
+            element={
+            <ProtectedRoute>
+              <AddTask />
+            </ProtectedRoute>} />
 
 
-   {/* Edit Project Route */}
-    <Route path='/Projects/Edit/:id'
-       element={
-       <ProtectedRoute>
-        <EditProject />
-       </ProtectedRoute>} />
-     </Routes>
+               {/* Edit Task Route */}
+          <Route path='/Tasks/Edit/:id'
+            element={
+            <ProtectedRoute>
+              <EditTask />
+            </ProtectedRoute>} />
 
 
-    
 
-    </>
+
+   </Routes>
+  </>
+
   )
 
 } 
@@ -65,7 +91,7 @@ return (
       />
 
       {<Router>
-  <Layout />
+        <Layout />
 </Router>}
 </>
   );
