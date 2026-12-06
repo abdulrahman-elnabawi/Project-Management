@@ -21,7 +21,13 @@ export default function Login() {
           
               const token = response.data.token;
               localStorage.setItem('token', token);
-              setMessage(response.data.message);
+              const user = response.data.user;
+              localStorage.setItem('user', JSON.stringify(user));
+              setEmail("");
+              setPassword("");
+              setLoading(false);
+              setMessage("Login successful!");
+              
               navegate("/Dashboard");
         }
     

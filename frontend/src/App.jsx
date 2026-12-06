@@ -12,6 +12,7 @@ import { Toaster } from "react-hot-toast";
 import Tasks from "./pages/Tasks";
 import AddTask from "./pages/AddTask";
 import EditTask from "./pages/EditTask";
+import ProjectDetails from "./pages/ProjectDetails";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -73,7 +74,12 @@ function Layout() {
               <EditTask />
             </ProtectedRoute>} />
 
-
+      {/* Project Details Route */}
+        <Route path='/ProjectDetails/:id'
+            element={
+            <ProtectedRoute>
+              <ProjectDetails />
+            </ProtectedRoute>} />
 
 
    </Routes>

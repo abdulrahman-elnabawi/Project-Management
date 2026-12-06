@@ -41,7 +41,7 @@ class ProjectController extends Controller
      */
     public function show(string $id)
     {
-        $project = project::find($id);
+        $project = project::with('tasks')->find($id);
         if(!$project){
             return response()->json(['message'=>'Project not found'],404);
         }
