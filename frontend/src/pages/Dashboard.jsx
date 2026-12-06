@@ -1,15 +1,65 @@
 // src/pages/Dashboard.jsx
+import { useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import { FiUsers, FiShoppingCart, FiBell } from "react-icons/fi";
 import { GoProject } from "react-icons/go";
+import { Link, useNavigate } from "react-router-dom";
+import api from "../axios";
 
 export default function Dashboard() {
+  const [stats, setStats] = useState({
+    projects_Count: 0,
+    tasks_Count: 0,
+    // users_Count: 0,
+    // sales_Count: 0,
+  });
+  const [loading, setLoading] = useState(true);
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await api.get("/dashboard_stats", {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },  
+        });
+        setStats(response.data);
+      } catch (error) {
+        console.error("Error fetching dashboard stats:", error);
+        navigate("/Login");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchStats();
+  }, []);
+
+  if (loading) {
+    return <div className ="text-lg font-medium text-gray-800">Loading...</div>;
+  }
+  else if (!loading && !stats) {
+   
+    <div className ="text-lg font-medium text-gray-800">No data available.</div>;
+    
+    navigate("/Login");
+  }
+
+
+  
+
   return (
     <DashboardLayout>
       <h1 className="text-3xl font-bold text-gray-800 mb-8">
         Dashboard Overview
       </h1>
-
+    {loading ?   
+      (
+      <p className ="text-lg font-medium text-gray-800">Loading...</p>)
+      :(
+      
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         {/* Users Card */}
         <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center gap-4">
@@ -17,8 +67,9 @@ export default function Dashboard() {
             <GoProject size={28} />
           </div>
           <div>
-            <h2 className="text-sm font-medium text-gray-500">Users</h2>
-            <p className="text-2xl font-bold text-gray-800">1,250</p>
+
+            <h2 className="text-sm font-medium text-gray-500">Projects</h2>
+            <p className="text-2xl font-bold text-gray-800">{stats.projects_Count}</p>
           </div>
         </div>
 
@@ -27,23 +78,21 @@ export default function Dashboard() {
           <div className="p-4 rounded-full bg-green-100 text-green-600">
             <FiShoppingCart size={28} />
           </div>
+
           <div>
-            <h2 className="text-sm font-medium text-gray-500">Sales</h2>
-            <p className="text-2xl font-bold text-gray-800">$8,450</p>
+            <h2 className="text-sm font-medium text-gray-500">Tasks</h2>
+            <p className="text-2xl font-bold text-gray-800">{stats.tasks_Count}</p>
           </div>
         </div>
 
         {/* Notifications Card */}
-        <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center gap-4">
-          <div className="p-4 rounded-full bg-red-100 text-red-600">
-            <FiBell size={28} />
-          </div>
-          <div>
-            <h2 className="text-sm font-medium text-gray-500">Notifications</h2>
-            <p className="text-2xl font-bold text-gray-800">23</p>
-          </div>
-        </div>
+       
       </div>
+      
+      )}
     </DashboardLayout>
+
+    
   );
+
 }

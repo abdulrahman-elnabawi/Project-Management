@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\API\AouthController;
+use App\Http\Controllers\API\DashboardController;
 use App\Http\Controllers\API\ProjectController;
 use App\Http\Controllers\API\TaskController;
 use App\Http\Controllers\Controller;
@@ -16,6 +17,7 @@ Route::apiResource('task',TaskController::class)->middleware('auth:sanctum');
 Route::post('/register',[AouthController::class ,'register']); 
 Route::post('/login',[AouthController::class ,'login']); 
 Route::post('/logout',[AouthController::class ,'logout'])->middleware('auth:sanctum'); 
+Route::get('/dashboard_stats',[DashboardController::class ,'stats'])->middleware('auth:sanctum');
 
  
  
