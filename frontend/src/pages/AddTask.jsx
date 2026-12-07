@@ -6,7 +6,7 @@ import toast from "react-hot-toast";
 
 export default function AddTask() {
     const [Projects, setProject] = useState([]);
-    const [ProjectId, setProjectId] = useState([]);
+    const [ProjectId, setProjectId] = useState("");
     const [status,setStatus] = useState("pending");
   const [title,setTitle] = useState("");
     const [description,setDescription] = useState("");
@@ -42,6 +42,7 @@ const handlesubmit = async (e)=>{
         const response = await api.post('/task',{
             project_id : ProjectId,
             title : title,
+            status : status,
             description : description,
             due_date : due_date
         },{

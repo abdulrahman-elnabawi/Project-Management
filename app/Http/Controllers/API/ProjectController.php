@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\project;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class ProjectController extends Controller
 {
@@ -21,20 +22,28 @@ class ProjectController extends Controller
      * Store a newly created resource in storage.
      */
     public function store(Request $request)
-    {
-        $validator =Validator::make($request->all(),[
-            'name'=>'required|max:255',
-            'description'=>'nullable|string',
-            'due_date'=>'nullable|date'
+{
+    $validator = Validator::make($request->all(), [
+        'name' => 'required|max:255',
+        'description' => 'nullable|string',
+        'due_date' => 'nullable|date'
 
-        ]);
-        if($validator->fails()){
-            return response()->json(['message' => $validator->errors()],400);
-        }
-        $project = project::create($request->all());
-        return response()->json($project,201);
-       
+    ]);
+
+    if($validator->fails()){
+        return response()->json(['message' => $validator->errors()],400);
     }
+
+    $project = Project::create([
+        'name' => $request->name,
+        'description' => $request->description,
+        'due_date' => $request->due_date,
+        'user_id' => Auth::id()
+    ]);
+
+
+    return response()->json($project,201);
+}
 
     /**
      * Display the specified resource.
@@ -72,7 +81,7 @@ class ProjectController extends Controller
 $data['name']=$request->name;
 $data['description']=$request->description;
 $data['due_date']=$request->due_date;
-$data['user_id']=auth()->id;
+$data['user_id']=Auth::id();
 
 
         $project->name=$request->name;

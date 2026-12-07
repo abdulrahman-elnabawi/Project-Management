@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Task;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Support\Facades\Auth;
 
 class TaskController extends Controller
 {
@@ -30,11 +31,20 @@ class TaskController extends Controller
             'status'=>'in:pending,in_progress,completed',
             'due_date'=>'nullable|date'
 
+
         ]);
         if($validator->fails()){
             return response()->json(['message' => $validator->errors()],400);
         }
-        $task = Task::create($request->all());
+         $task = Task::create([
+        'project_id' => $request->project_id,
+        'title' => $request->title,
+        'description' => $request->description,
+        'status' => $request->status ?? 'pending',
+        'due_date' => $request->due_date,
+            'user_id' => Auth::id(),
+    ]);
+
         return response()->json($task,201);
 
     }
@@ -82,6 +92,7 @@ class TaskController extends Controller
         $task->description=$request->description;
         $task->status=$request->status;
         $task->due_date=$request->due_date; 
+        $task->user_id = Auth::id();
         $task->save();
         return response()->json(['message' => 'Task updated successfully',$task],201);
     }
