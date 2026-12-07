@@ -68,6 +68,13 @@ class ProjectController extends Controller
         if($validator->fails()){
             return response()->json(['message' => $validator->errors()],400);
         }
+
+$data['name']=$request->name;
+$data['description']=$request->description;
+$data['due_date']=$request->due_date;
+$data['user_id']=auth()->id;
+
+
         $project->name=$request->name;
         $project->description=$request->description;
         $project->due_date=$request->due_date;
