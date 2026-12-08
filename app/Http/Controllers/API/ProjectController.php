@@ -15,7 +15,9 @@ class ProjectController extends Controller
      */
     public function index()
     {
-        return response()->json(project::all(),200);
+        $projects =project::where('user_id',Auth::id())->get();
+
+    return response()->json($projects,200);
     }
 
     /**
@@ -87,6 +89,7 @@ $data['user_id']=Auth::id();
         $project->name=$request->name;
         $project->description=$request->description;
         $project->due_date=$request->due_date;
+        $project->user_id=Auth::id();
         $project->save();
         return response()->json($project,200);
     }

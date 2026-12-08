@@ -15,7 +15,7 @@ class TaskController extends Controller
      */
     public function index() 
     {
-        $tasks =Task::with('project')->get();
+        $tasks =Task::with('project')->where('user_id', Auth::id())->get();
         return response()->json($tasks,200);
     }
 
