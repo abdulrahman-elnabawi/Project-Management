@@ -21,9 +21,9 @@ export default function DashboardLayout({ children }) {
     if (!user) {
       navigate("/Login");
     } else {
-      setUserName(JSON.parse(user).name || "Null");
-        navigate("/Login"); 
-        
+      setUserName(JSON.parse(user).name );
+       
+
     }
 
     if (window.innerWidth < 768) {
