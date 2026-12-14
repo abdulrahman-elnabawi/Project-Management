@@ -22,11 +22,14 @@ export default function DashboardLayout({ children }) {
       navigate("/Login");
     } else {
       setUserName(JSON.parse(user).name || "Null");
+        navigate("/Login"); 
+        
     }
 
     if (window.innerWidth < 768) {
       setSidebarOpen(false);
     }
+    
   }, []);
 
 const handleLogout = () => {
