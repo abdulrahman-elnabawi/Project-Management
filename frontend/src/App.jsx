@@ -13,6 +13,8 @@ import Tasks from "./pages/Tasks";
 import AddTask from "./pages/AddTask";
 import EditTask from "./pages/EditTask";
 import ProjectDetails from "./pages/ProjectDetails";
+import Teammate from "./pages/Teammate";
+import ChooseRole from "./pages/ChooseRole";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
@@ -80,6 +82,20 @@ function Layout() {
             <ProtectedRoute>
               <ProjectDetails />
             </ProtectedRoute>} />
+
+{/* Teammate Route */}
+            <Route path='/Projects/ChooseRole/Teammate'
+       element={
+       <ProtectedRoute>
+        <Teammate />
+       </ProtectedRoute>} />
+
+       {/* Choose Role Route */}
+            <Route path='/Projects/ChooseRole'
+       element={
+       <ProtectedRoute>
+        <ChooseRole />
+       </ProtectedRoute>} />
 
 
    </Routes>

@@ -1,18 +1,17 @@
-// src/pages/Dashboard.jsx
+
 import { useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
-import { FiUsers, FiShoppingCart, FiBell } from "react-icons/fi";
+import { FiShoppingCart, FiUsers, FiArrowRight } from "react-icons/fi";
 import { GoProject } from "react-icons/go";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import api from "../axios";
 
 export default function Dashboard() {
   const [stats, setStats] = useState({
     projects_Count: 0,
     tasks_Count: 0,
-    // users_Count: 0,
-    // sales_Count: 0,
   });
+
   const [loading, setLoading] = useState(true);
   const navigate = useNavigate();
 
@@ -20,11 +19,13 @@ export default function Dashboard() {
     const fetchStats = async () => {
       try {
         const token = localStorage.getItem("token");
+
         const response = await api.get("/dashboard_stats", {
           headers: {
             Authorization: `Bearer ${token}`,
-          },  
+          },
         });
+
         setStats(response.data);
       } catch (error) {
         console.error("Error fetching dashboard stats:", error);
@@ -35,64 +36,99 @@ export default function Dashboard() {
     };
 
     fetchStats();
-  }, []);
-
-  if (loading) {
-    return <div className ="text-lg font-medium text-gray-800">Loading...</div>;
-  }
-  else if (!loading && !stats) {
-   
-    <div className ="text-lg font-medium text-gray-800">No data available.</div>;
-    
-    navigate("/Login");
-  }
-
-
-  
+  }, [navigate]);
 
   return (
     <DashboardLayout>
-      <h1 className="text-3xl font-bold text-gray-800 mb-8">
-        Dashboard Overview
-      </h1>
-    {loading ?   
-      (
-      <p className ="text-lg font-medium text-gray-800">Loading...</p>)
-      :(
-      
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Users Card */}
-        <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center gap-4">
-          <div className="p-4 rounded-full bg-indigo-100 text-indigo-600">
-            <GoProject size={28} />
-          </div>
-          <div>
+      <div className="min-h-screen -m-4 sm:-m-6 p-5 sm:p-8 bg-gradient-to-br from-[#101827] via-[#172b46] to-[#203b5e]">
 
-            <h2 className="text-sm font-medium text-gray-500">Projects</h2>
-            <p className="text-2xl font-bold text-gray-800">{stats.projects_Count}</p>
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-10">
+          <div>
+            <p className="text-blue-300 text-sm font-semibold mb-2">
+              PROJECT MANAGEMENT
+            </p>
+
+            <h1 className="text-3xl sm:text-4xl font-bold text-white">
+              Dashboard Overview
+            </h1>
+
+            <p className="text-slate-400 mt-2">
+              Welcome back! Here's what's happening with your projects.
+            </p>
           </div>
         </div>
 
-        {/* Sales Card */}
-        <div className="bg-white p-6 rounded-xl shadow hover:shadow-lg hover:-translate-y-1 transition-all duration-200 flex items-center gap-4">
-          <div className="p-4 rounded-full bg-green-100 text-green-600">
-            <FiShoppingCart size={28} />
-          </div>
-
-          <div>
-            <h2 className="text-sm font-medium text-gray-500">Tasks</h2>
-            <p className="text-2xl font-bold text-gray-800">{stats.tasks_Count}</p>
-          </div>
-        </div>
-
-        {/* Notifications Card */}
        
+
+        {/* Statistics */}
+        {loading ? (
+          <div className="text-center text-blue-200 py-16">
+            <div className="w-10 h-10 border-4 border-blue-400 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
+            Loading dashboard...
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            {/* Projects Card */}
+            <div className="group bg-white/10 backdrop-blur-xl border border-white/10
+            rounded-2xl p-7 shadow-xl hover:bg-white/15 hover:-translate-y-2
+            transition-all duration-300">
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-slate-300 text-sm font-medium">
+                    Total Projects
+                  </p>
+
+                  <h2 className="text-4xl font-bold text-white mt-3">
+                    {stats.projects_Count}
+                  </h2>
+
+                  <p className="text-blue-300 text-sm mt-3">
+                    Projects in your workspace
+                  </p>
+                </div>
+
+                <div className="w-16 h-16 rounded-2xl bg-blue-500/20
+                text-blue-300 flex items-center justify-center
+                group-hover:scale-110 transition-transform">
+                  <GoProject size={32} />
+                </div>
+              </div>
+            </div>
+
+            {/* Tasks Card */}
+            <div className="group bg-white/10 backdrop-blur-xl border border-white/10
+            rounded-2xl p-7 shadow-xl hover:bg-white/15 hover:-translate-y-2
+            transition-all duration-300">
+
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-slate-300 text-sm font-medium">
+                    Total Tasks
+                  </p>
+
+                  <h2 className="text-4xl font-bold text-white mt-3">
+                    {stats.tasks_Count}
+                  </h2>
+
+                  <p className="text-green-300 text-sm mt-3">
+                    Tasks in your workspace
+                  </p>
+                </div>
+
+                <div className="w-16 h-16 rounded-2xl bg-green-500/20
+                text-green-300 flex items-center justify-center
+                group-hover:scale-110 transition-transform">
+                  <FiShoppingCart size={30} />
+                </div>
+              </div>
+            </div>
+
+          </div>
+        )}
       </div>
-      
-      )}
     </DashboardLayout>
-
-    
   );
-
 }

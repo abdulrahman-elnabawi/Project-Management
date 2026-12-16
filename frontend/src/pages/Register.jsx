@@ -1,82 +1,222 @@
+
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../axios";
-
-
+import {
+  FiUser,
+  FiMail,
+  FiLock,
+  FiLayers,
+  FiArrowRight,
+  FiCheckCircle,
+} from "react-icons/fi";
 
 export default function Register() {
-    const[name,setName]=useState("");
-      const[email,setEmail]=useState("");
-        const[password,setPassword]=useState("");
-          const [message, setMessage] = useState("");
-    const [loading, setLoading] = useState(false);
-    const navigate = useNavigate();
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-         const handleSubmit=async (e)=>{
-        e.preventDefault();
-        setLoading(true);
-        setMessage("");
-      
-        try {
+  const navigate = useNavigate();
 
-            const response = await api.post('/register', { 
-                name,
-                email,
-                password
-            });
-          const token = response.data.token;
-            localStorage.setItem("token", token);
-              navigate('/Login');
-         
-        }
-      
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setMessage("");
 
-        catch (error) {
-            if(error.response && error.response.data.message){
-                setMessage(error.response.data.message);   
-               
- 
-            }
-            else{
-                setMessage(error.message || "An error occurred. Please try again.");
-            }
-           
-        } finally {
-                setLoading(false);
-            }
-       
-    };
-     return (
-           <div className="flex items-center justify-center min-h-screen bg-gray-100">
-        <form onSubmit={handleSubmit}  className="bg-white text-gray-500 w-full max-w-[400px] mx-4 md:p-6 p-4 py-8 text-left text-sm rounded-lg shadow-[0px_0px_10px_0px] shadow-black/10">
-            <h2 className="text-2xl font-bold mb-6 text-center text-gray-800">Sign Up</h2>
-        
-            <input id="name"
-             className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3"
-             type="text" 
-             value={name}
-             onChange={(e)=>setName(e.target.value)}
-             placeholder="Name" 
-             required />
-            <input id="email" 
-            className="w-full border mt-1 bg-indigo-500/5 mb-2 border-gray-500/10 outline-none rounded py-2.5 px-3"
-             type="email" 
-             value={email}
-             onChange={(e)=>setEmail(e.target.value)}
-             placeholder="Email"
-              required />
-            <input id="password"
-             className="w-full border mt-1 bg-indigo-500/5 mb-7 border-gray-500/10 outline-none rounded py-2.5 px-3"
-              type="password"
-                value={password}
-                onChange={(e)=>setPassword(e.target.value)}
-               placeholder="Password"
-                required />
-        
-            <button className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600 transition-all active:scale-95 py-2.5 rounded text-white font-medium">{loading ? "Creating account..." : "Create Account"}</button>
-              {message && (<p className="text-center text-red-500">{message}</p>)} 
-            <p className="text-center mt-4">Already have an account? <Link to="/Login" className="text-blue-500 underline">Log In</Link></p>
-        </form>
+    if (password !== confirmPassword) {
+      setMessage("Passwords do not match.");
+      return;
+    }
+
+    setLoading(true);
+
+    try {
+      const response = await api.post("/register", {
+        name,
+        email,
+        password,
+      });
+
+      const token = response.data.token;
+
+      if (token) {
+        localStorage.setItem("token", token);
+      }
+
+      navigate("/Login");
+    } catch (error) {
+      const errorMessage =
+        error.response?.data?.message ||
+        Object.values(error.response?.data?.errors || {})
+          .flat()
+          .join(" ") ||
+        error.message ||
+        "An error occurred. Please try again.";
+
+      setMessage(errorMessage);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputClass =
+    "w-full bg-[#111c2e]/80 border border-white/10 rounded-xl py-3 pl-11 pr-4 text-white placeholder-gray-500 outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-500/10 transition";
+
+  return (
+    <div className="min-h-screen flex items-center justify-center px-4 py-10 bg-gradient-to-br from-[#0b1220] via-[#111c2e] to-[#172554]">
+      <div className="w-full max-w-md">
+
+        {/* Logo */}
+        <Link to="/" className="flex items-center justify-center gap-2 mb-8">
+          <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-blue-900/30">
+            <FiLayers className="text-white text-2xl" />
+          </div>
+
+          <span className="text-2xl font-bold text-white">
+            Project<span className="text-blue-400">Hub</span>
+          </span>
+        </Link>
+
+        {/* Register Card */}
+        <div className="bg-white/[0.06] border border-white/10 backdrop-blur-xl rounded-3xl p-6 sm:p-8 shadow-2xl">
+
+          <div className="text-center mb-8">
+            <div className="w-14 h-14 rounded-2xl bg-blue-500/10 border border-blue-500/20 flex items-center justify-center mx-auto mb-4">
+              <FiUser className="text-blue-400 text-2xl" />
+            </div>
+
+            <h1 className="text-2xl font-bold text-white mb-2">
+              Create Account
+            </h1>
+
+            <p className="text-gray-400 text-sm">
+              Join ProjectHub and start managing your projects.
+            </p>
+          </div>
+
+          <form onSubmit={handleSubmit} className="space-y-5">
+
+            {/* Name */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                Full Name
+              </label>
+
+              <div className="relative">
+                <FiUser className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+
+                <input
+                  type="text"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="Enter your name"
+                  className={inputClass}
+                  required
+                  autoComplete="name"
+                />
+              </div>
+            </div>
+
+            {/* Email */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                Email Address
+              </label>
+
+              <div className="relative">
+                <FiMail className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Enter your email"
+                  className={inputClass}
+                  required
+                  autoComplete="email"
+                />
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                Password
+              </label>
+
+              <div className="relative">
+                <FiLock className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+
+                <input
+                  type="password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="Create a password"
+                  className={inputClass}
+                  required
+                  autoComplete="new-password"
+                />
+              </div>
+            </div>
+
+            {/* Confirm Password */}
+            <div>
+              <label className="block text-sm font-medium text-gray-300 mb-2">
+                Confirm Password
+              </label>
+
+              <div className="relative">
+                <FiCheckCircle className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-500" />
+
+                <input
+                  type="password"
+                  value={confirmPassword}
+                  onChange={(e) => setConfirmPassword(e.target.value)}
+                  placeholder="Confirm your password"
+                  className={inputClass}
+                  required
+                  autoComplete="new-password"
+                />
+              </div>
+            </div>
+
+            {/* Error Message */}
+            {message && (
+              <div className="bg-red-500/10 border border-red-500/20 rounded-xl px-4 py-3">
+                <p className="text-sm text-red-400">{message}</p>
+              </div>
+            )}
+
+            {/* Submit */}
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 disabled:opacity-60 disabled:cursor-not-allowed text-white font-semibold py-3 rounded-xl shadow-lg shadow-blue-900/20 transition-all duration-300 hover:-translate-y-0.5"
+            >
+              {loading ? "Creating Account..." : "Create Account"}
+
+              {!loading && <FiArrowRight />}
+            </button>
+          </form>
+
+          {/* Login Link */}
+          <p className="text-center text-sm text-gray-400 mt-7">
+            Already have an account?{" "}
+            <Link
+              to="/Login"
+              className="text-blue-400 font-semibold hover:text-blue-300 transition"
+            >
+              Log In
+            </Link>
+          </p>
         </div>
-    );
+
+        <p className="text-center text-gray-500 text-xs mt-6">
+          © {new Date().getFullYear()} ProjectHub. All rights reserved.
+        </p>
+      </div>
+    </div>
+  );
 }

@@ -1,5 +1,7 @@
+
 import { useState, useEffect } from "react";
 import { NavLink, useNavigate } from "react-router-dom";
+
 import {
   FiHome,
   FiUser,
@@ -7,156 +9,214 @@ import {
   FiLogOut,
   FiMenu,
   FiChevronDown,
+  FiUsers,
+  FiArrowRight,
 } from "react-icons/fi";
 
 export default function DashboardLayout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const navigate = useNavigate();
   const [userName, setUserName] = useState("");
 
-  // Collapse sidebar by default on smaller screens
+  const navigate = useNavigate();
+
   useEffect(() => {
     const user = localStorage.getItem("user");
+
     if (!user) {
       navigate("/Login");
-    } else {
-      setUserName(JSON.parse(user).name );
-       
+      return;
+    }
 
+    try {
+      const parsedUser = JSON.parse(user);
+      setUserName(parsedUser.name || "User");
+    } catch (error) {
+      console.error("Invalid user data:", error);
+      localStorage.removeItem("user");
+      navigate("/Login");
+      return;
     }
 
     if (window.innerWidth < 768) {
       setSidebarOpen(false);
     }
-    
-  }, []);
+  }, [navigate]);
 
-const handleLogout = () => {
-
+  const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
     navigate("/Login");
   };
 
+  const navItems = [
+    {
+      name: "Dashboard",
+      path: "/Dashboard",
+      icon: <FiHome size={20} />,
+    },
+    {
+      name: "Projects",
+      path: "/Projects",
+      icon: <FiUser size={20} />,
+    },
+    {
+      name: "Tasks",
+      path: "/Tasks",
+      icon: <FiSettings size={20} />,
+    },
+  ];
+
   return (
-    <div className="flex h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-[#101827] text-white">
+
       {/* Sidebar */}
       <aside
         className={`${
           sidebarOpen ? "w-64" : "w-20"
-        } bg-white shadow-xl flex flex-col transition-all duration-300 overflow-hidden`}
+        } bg-[#111e31] border-r border-white/10
+        flex flex-col transition-all duration-300 shrink-0`}
       >
+
         {/* Logo */}
-        <div className="flex items-center justify-center p-4 bg-gradient-to-r from-indigo-500 to-purple-500 text-white font-bold text-lg">
-          {sidebarOpen ? "PM APP" : "PM"}
+        <div className="h-20 flex items-center justify-center border-b border-white/10">
+          <h1 className="text-2xl font-extrabold tracking-tight">
+            {sidebarOpen ? (
+              <>
+                Project<span className="text-blue-400">Hub.</span>
+              </>
+            ) : (
+              <span className="text-blue-400">PH</span>
+            )}
+          </h1>
         </div>
 
-        {/* Menu */}
-        <nav className="flex-1 p-4 space-y-2 text-sm font-medium">
-          <NavLink
-            to="/Dashboard"
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-md px-3 py-2 transition ${
-                isActive
-                  ? "bg-indigo-100 text-indigo-600 border-l-4 border-indigo-500"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`
-            }
-          >
-            <FiHome />
-            {sidebarOpen && "Dashboard"}
-          </NavLink>
+        {/* Navigation */}
+        <nav className="flex-1 px-3 py-8 space-y-3">
 
-          <NavLink
-            to="/Projects"
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-md px-3 py-2 transition ${
-                isActive
-                  ? "bg-indigo-100 text-indigo-600 border-l-4 border-indigo-500"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`
-            }
-          >
-            <FiUser />
-            {sidebarOpen && "Projects"}
-          </NavLink>
+          {sidebarOpen && (
+            <p className="text-xs text-slate-500 font-bold tracking-widest px-3 mb-5">
+              MAIN MENU
+            </p>
+          )}
 
-          <NavLink
-            to="/Tasks"
-            className={({ isActive }) =>
-              `flex items-center gap-3 rounded-md px-3 py-2 transition ${
-                isActive
-                  ? "bg-indigo-100 text-indigo-600 border-l-4 border-indigo-500"
-                  : "text-gray-700 hover:bg-gray-100"
-              }`
-            }
-          >
-            <FiSettings />
-            {sidebarOpen && "Tasks"}
-          </NavLink>
+          {navItems.map((item) => (
+            <NavLink
+              key={item.path}
+              to={item.path}
+              className={({ isActive }) =>
+                `flex items-center gap-4 px-4 py-3 rounded-xl
+                transition-all duration-200
+                ${
+                  isActive
+                    ? "bg-blue-500/20 text-blue-300 border border-blue-400/20 shadow-lg shadow-blue-900/10"
+                    : "text-slate-400 hover:bg-white/5 hover:text-white"
+                }`
+              }
+            >
+              {item.icon}
+
+              {sidebarOpen && (
+                <span className="font-medium text-sm">
+                  {item.name}
+                </span>
+              )}
+            </NavLink>
+          ))}
         </nav>
 
-        {/* Footer */}
-        <div className="p-4">
-          <button onClick={handleLogout} className="w-full flex items-center gap-3 text-sm text-gray-700 hover:text-red-500">
-            <FiLogOut />
-            {sidebarOpen && "Logout"}
+        {/* Sidebar Footer */}
+        <div className="p-4 border-t border-white/10">
+          <button
+            onClick={handleLogout}
+            className="w-full flex items-center gap-4 px-4 py-3
+            text-slate-400 hover:text-red-400 hover:bg-red-500/10
+            rounded-xl transition-all"
+          >
+            <FiLogOut size={20} />
+
+            {sidebarOpen && (
+              <span className="text-sm font-medium">Logout</span>
+            )}
           </button>
         </div>
       </aside>
 
       {/* Main Content */}
-      <div className="flex-1 flex flex-col">
+      <div className="flex-1 min-w-0 flex flex-col">
+
         {/* Topbar */}
-        <header className="backdrop-blur-md bg-white/80 shadow-md sticky top-0 p-4 flex justify-between items-center z-10">
-          {/* Left: Hamburger + Dashboard text */}
+        <header className="h-20 px-5 md:px-8 flex items-center justify-between
+        bg-[#16263c] border-b border-white/10 sticky top-0 z-20">
+
           <div className="flex items-center gap-4">
+
             <button
               onClick={() => setSidebarOpen(!sidebarOpen)}
-              className="text-gray-700 focus:outline-none"
+              className="text-slate-300 hover:text-blue-400 transition"
             >
-              <FiMenu size={24} />
+              <FiMenu size={25} />
             </button>
-            <h2 className="text-lg font-semibold text-gray-800">
-              Project Management App
+
+            <h2 className="hidden sm:block text-lg font-semibold text-white">
+              Project Management
             </h2>
           </div>
 
-          {/* Right: User Profile */}
+          {/* User Profile */}
           <div className="relative">
+
             <button
               onClick={() => setDropdownOpen(!dropdownOpen)}
-              className="flex items-center gap-2 md:gap-3 focus:outline-none"
+              className="flex items-center gap-3 hover:bg-white/5
+              p-2 rounded-xl transition"
             >
               <img
-                src="https://i.pravatar.cc/40"
+                src="https://i.pravatar.cc/100"
                 alt="User Avatar"
-                className="w-10 h-10 rounded-full border"
+                className="w-10 h-10 rounded-full border-2 border-blue-400"
               />
-              <span className="hidden md:flex items-center text-gray-700 font-medium gap-1">
-                Welcome, {userName || "User"}
-                <FiChevronDown
-                  className={`transition-transform duration-200 ${
-                    dropdownOpen ? "rotate-180" : "rotate-0"
-                  }`}
-                />
-              </span>
+
+              <div className="hidden md:block text-left">
+                <p className="text-xs text-slate-400">Welcome back,</p>
+                <p className="text-sm font-semibold text-white">
+                  {userName}
+                </p>
+              </div>
+
+              <FiChevronDown
+                className={`text-slate-400 transition-transform ${
+                  dropdownOpen ? "rotate-180" : ""
+                }`}
+              />
             </button>
 
             {/* Dropdown */}
             {dropdownOpen && (
-              <div className="absolute right-0 mt-2 w-40 bg-white rounded-md shadow-lg py-2">
-                <button onClick={handleLogout} className="w-full text-left px-4 py-2 text-gray-700 hover:bg-gray-100 flex items-center gap-2">
-                  <FiLogOut /> Logout
+              <div className="absolute right-0 top-full mt-3 w-48
+              bg-[#1c2d44] border border-white/10 rounded-xl
+              shadow-2xl overflow-hidden z-50">
+
+                <button
+                  onClick={handleLogout}
+                  className="w-full flex items-center gap-3 px-4 py-3
+                  text-sm text-slate-300 hover:text-red-400
+                  hover:bg-white/5 transition"
+                >
+                  <FiLogOut />
+                  Logout
                 </button>
               </div>
             )}
           </div>
         </header>
 
+      
         {/* Page Content */}
-        <main className="p-6 overflow-auto bg-gray-50 flex-1">{children}</main>
+        <main className="flex-1 min-w-0 p-5 md:p-8 bg-[#101827]">
+          {children}
+        </main>
+
       </div>
     </div>
   );

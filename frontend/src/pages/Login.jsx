@@ -1,86 +1,200 @@
+
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../axios";
+import {
+  FiMail,
+  FiLock,
+  FiArrowRight,
+  FiLayers,
+  FiCheckCircle,
+} from "react-icons/fi";
 
 export default function Login() {
-    const[email,setEmail]=useState("");
-    const[password,setPassword]=useState("");
-    const [message, setMessage] = useState("");
-    const [loading, setLoading] = useState(false);
-    const navegate  = useNavigate();
-    const handleSubmit=async (e)=>{
-        e.preventDefault();
-        setLoading(true);
-        setMessage("");
-        
-        try {
-            const response = await api.post('/login', { 
-                email,
-                password
-            });
-          
-              const token = response.data.token;
-              localStorage.setItem('token', token);
-              const user = response.data.user;
-              localStorage.setItem('user', JSON.stringify(user));
-              setEmail("");
-              setPassword("");
-              setLoading(false);
-              setMessage("Login successful!");
-              
-              navegate("/Dashboard");
-        }
-    
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [message, setMessage] = useState("");
+  const [loading, setLoading] = useState(false);
 
-        catch (error) {
-            if(error.response && error.response.data.message){
-                setMessage(error.response.data.message);    
-            }else{
-                setMessage(error.message || "An error occurred. Please try again.");
-            }
-           
-        } finally {
-                setLoading(false);
-            }
-       
-    };
-    return (
-        <div className="flex items-center justify-center min-h-screen bg-gray-100">
-          <form onSubmit={handleSubmit} className="bg-white text-gray-500 max-w-[400px] w-full mx-4 md:p-6 p-4 py-8 text-left text-sm rounded-xl shadow-[0px_0px_10px_0px] shadow-black/10">
-            <h2 className="text-2xl font-bold mb-9 text-center text-gray-800">Welcome Back</h2>
-            <div className="flex items-center my-2 border bg-indigo-500/5 border-gray-500/10 rounded gap-1 pl-2">
-                <svg width="18" height="18" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="m2.5 4.375 3.875 2.906c.667.5 1.583.5 2.25 0L12.5 4.375" stroke="#6B7280" strokeOpacity=".6" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round"/>
-                    <path d="M11.875 3.125h-8.75c-.69 0-1.25.56-1.25 1.25v6.25c0 .69.56 1.25 1.25 1.25h8.75c.69 0 1.25-.56 1.25-1.25v-6.25c0-.69-.56-1.25-1.25-1.25Z" stroke="#6B7280" strokeOpacity=".6" strokeWidth="1.3" strokeLinecap="round"/>
-                </svg>
-                <input className="w-full outline-none bg-transparent py-2.5"
-                 type="email"
-                 value={email}
-                 onChange={(e)=>setEmail(e.target.value)}
-                  placeholder="Email"
-                   required />
+  const navigate = useNavigate();
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setLoading(true);
+    setMessage("");
+
+    try {
+      const response = await api.post("/login", {
+        email,
+        password,
+      });
+
+      const token = response.data.token;
+      const user = response.data.user;
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      setEmail("");
+      setPassword("");
+
+      navigate("/chooserole");
+    } catch (error) {
+      console.error("Login error:", error);
+
+      setMessage(
+        error.response?.data?.message ||
+          error.message ||
+          "An error occurred. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const inputStyle =
+    "w-full bg-transparent py-3 text-white outline-none placeholder-gray-500";
+
+  return (
+    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-gradient-to-br from-[#0b1220] via-[#111c2e] to-[#172554] px-4 py-10">
+
+      {/* Background Effects */}
+      <div className="pointer-events-none absolute -left-32 -top-32 h-96 w-96 rounded-full bg-blue-600/20 blur-[120px]" />
+      <div className="pointer-events-none absolute -bottom-32 -right-32 h-96 w-96 rounded-full bg-indigo-600/20 blur-[120px]" />
+
+      {/* Login Card */}
+      <div className="relative w-full max-w-md rounded-3xl border border-white/10 bg-white/[0.06] p-7 shadow-2xl shadow-black/30 backdrop-blur-xl md:p-10">
+
+        {/* Logo */}
+        <Link to="/" className="mb-8 flex items-center justify-center gap-3">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 shadow-lg shadow-blue-500/20">
+            <FiLayers className="text-2xl text-white" />
+          </div>
+
+          <span className="text-2xl font-bold text-white">
+            Project<span className="text-blue-400">Hub</span>
+          </span>
+        </Link>
+
+        {/* Heading */}
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-white">
+            Welcome Back!
+          </h1>
+
+          <p className="mt-3 text-sm text-gray-400">
+            Login to continue managing your projects and tasks.
+          </p>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} className="space-y-5">
+
+          {/* Email */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Email Address
+            </label>
+
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#111c2e]/80 px-4 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
+              <FiMail className="shrink-0 text-lg text-blue-400" />
+
+              <input
+                type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
+                placeholder="Enter your email"
+                className={inputStyle}
+                autoComplete="email"
+                required
+              />
             </div>
-            <div className="flex items-center mt-2 mb-4 border bg-indigo-500/5 border-gray-500/10 rounded gap-1 pl-2">
-                <svg width="13" height="17" viewBox="0 0 13 17" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M13 8.5c0-.938-.729-1.7-1.625-1.7h-.812V4.25C10.563 1.907 8.74 0 6.5 0S2.438 1.907 2.438 4.25V6.8h-.813C.729 6.8 0 7.562 0 8.5v6.8c0 .938.729 1.7 1.625 1.7h9.75c.896 0 1.625-.762 1.625-1.7zM4.063 4.25c0-1.406 1.093-2.55 2.437-2.55s2.438 1.144 2.438 2.55V6.8H4.061z" fill="#6B7280"/>
-                </svg>
-                <input className="w-full outline-none bg-transparent py-2.5"
-                 type="password"
-                 value={password}
-                 onChange={(e)=>setPassword(e.target.value)}
-                  placeholder="Password"
-                   required />
+          </div>
+
+          {/* Password */}
+          <div>
+            <label className="mb-2 block text-sm font-medium text-gray-300">
+              Password
+            </label>
+
+            <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-[#111c2e]/80 px-4 transition focus-within:border-blue-500 focus-within:ring-2 focus-within:ring-blue-500/20">
+              <FiLock className="shrink-0 text-lg text-blue-400" />
+
+              <input
+                type="password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                placeholder="Enter your password"
+                className={inputStyle}
+                autoComplete="current-password"
+                required
+              />
             </div>
-            <div className="flex items-center justify-between mb-6">
-                <div className="flex items-center gap-1">
-                    <input id="checkbox" type="checkbox" />
-                    <label htmlFor="checkbox">Remember me</label>
-                </div>
-                <a className="text-blue-600 underline" href="#">Forgot Password</a>
+          </div>
+
+          {/* Remember & Forgot */}
+          <div className="flex items-center justify-between text-sm">
+            <label className="flex cursor-pointer items-center gap-2 text-gray-400">
+              <input
+                type="checkbox"
+                className="h-4 w-4 accent-blue-500"
+              />
+              Remember me
+            </label>
+
+            <Link
+              to="/ForgotPassword"
+              className="text-blue-400 transition hover:text-blue-300"
+            >
+              Forgot Password?
+            </Link>
+          </div>
+
+          {/* Error Message */}
+          {message && (
+            <div className="rounded-xl border border-red-500/20 bg-red-500/10 px-4 py-3 text-sm text-red-300">
+              {message}
             </div>
-            <button type="submit" className="w-full mb-3 bg-indigo-500 hover:bg-indigo-600/90 transition py-2.5 rounded text-white font-medium">{loading ? "Logging in..." : "Log In"}</button>
-            {message && (<p className="text-center text-red-500">{message}</p>)}
-            <p className="text-center mt-4">Don't have an account? <Link to="/Register" className="text-blue-500 underline">Signup</Link></p>
-        </form></div>
-    );
+          )}
+
+          {/* Login Button */}
+          <button
+            type="submit"
+            disabled={loading}
+            className="group flex w-full items-center justify-center gap-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 py-3.5 font-semibold text-white shadow-lg shadow-blue-900/30 transition duration-300 hover:-translate-y-0.5 hover:from-blue-500 hover:to-indigo-500 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            {loading ? "Logging in..." : "Login to Account"}
+
+            {!loading && (
+              <FiArrowRight className="transition-transform group-hover:translate-x-1" />
+            )}
+          </button>
+
+        </form>
+
+        {/* Register Link */}
+        <div className="mt-7 border-t border-white/10 pt-6 text-center">
+          <p className="text-sm text-gray-400">
+            Don't have an account?{" "}
+            <Link
+              to="/Register"
+              className="font-semibold text-blue-400 transition hover:text-blue-300"
+            >
+              Sign Up
+            </Link>
+          </p>
+        </div>
+
+        {/* Back Home */}
+        <Link
+          to="/"
+          className="mt-6 flex items-center justify-center gap-2 text-sm text-gray-500 transition hover:text-blue-400"
+        >
+          <FiCheckCircle />
+          Back to Home
+        </Link>
+
+      </div>
+    </div>
+  );
 }
