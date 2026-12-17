@@ -38,7 +38,7 @@ export default function Login() {
       setEmail("");
       setPassword("");
 
-      navigate("/chooserole");
+      navigate("/Dashboard");
     } catch (error) {
       console.error("Login error:", error);
 
@@ -72,7 +72,7 @@ export default function Login() {
           </div>
 
           <span className="text-2xl font-bold text-white">
-            Project<span className="text-blue-400">Hub</span>
+            P<span className="text-blue-400">M</span>
           </span>
         </Link>
 

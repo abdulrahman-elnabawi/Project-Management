@@ -83,10 +83,10 @@ export default function DashboardLayout({ children }) {
           <h1 className="text-2xl font-extrabold tracking-tight">
             {sidebarOpen ? (
               <>
-                Project<span className="text-blue-400">Hub.</span>
+                Project<span className="text-blue-400">Management</span>
               </>
             ) : (
-              <span className="text-blue-400">PH</span>
+              <span className="text-blue-400">PM</span>
             )}
           </h1>
         </div>

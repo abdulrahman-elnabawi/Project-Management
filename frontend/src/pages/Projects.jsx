@@ -131,7 +131,7 @@ export default function Projects() {
           </div>   
 
           <Link
-            to="/Projects/Add/ChooseRole"
+            to="/Projects/ChooseRole"
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-900/20 hover:from-blue-500 hover:to-indigo-500 hover:-translate-y-0.5 transition-all duration-300"
           >
             <FiPlus className="text-lg" />

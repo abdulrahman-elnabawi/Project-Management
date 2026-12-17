@@ -18,6 +18,7 @@ Route::post('/register',[AouthController::class ,'register']);
 Route::post('/login',[AouthController::class ,'login']); 
 Route::post('/logout',[AouthController::class ,'logout'])->middleware('auth:sanctum'); 
 Route::get('/dashboard_stats',[DashboardController::class ,'stats'])->middleware('auth:sanctum');
+Route::middleware('auth:sanctum')->post('/project/join', [ProjectController::class, 'join']);
 
  
  

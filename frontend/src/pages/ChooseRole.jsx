@@ -1,7 +1,7 @@
 
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import { FiUsers, FiArrowRight } from "react-icons/fi";
+import { FiUsers, FiArrowRight, FiArrowLeft } from "react-icons/fi";
 import { GoProject } from "react-icons/go";
 
 function ChooseRole() {
@@ -10,16 +10,29 @@ function ChooseRole() {
   return (
     <div className="min-h-screen bg-gradient-to-br from-[#101827] via-[#172b46] to-[#203b5e] flex items-center justify-center p-6">
 
+
+    
       <div className="w-full max-w-4xl">
+           
+                  <button
+                    type="button"
+                    onClick={() => navigate(-1)}
+                    className="inline-flex items-center gap-2 mb-3 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-gray-300 hover:bg-blue-500/10 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300"
+                  >
+                    <FiArrowLeft />
+                    Back
+                  </button>
+                
 
         {/* Header */}
         <div className="text-center mb-12">
           <h1 className="text-4xl md:text-5xl font-extrabold text-white mb-4">
             Choose Your Role
           </h1>
+          
 
           <p className="text-slate-400 text-lg">
-            Select how you want to use ProjectHub
+            Select how you want to use PM
           </p>
         </div>
 
@@ -87,7 +100,7 @@ function ChooseRole() {
         </div>
 
         <p className="text-center text-slate-500 text-sm mt-10">
-          ProjectHub · Project Management System
+          PM · Project Management System
         </p>
 
       </div>

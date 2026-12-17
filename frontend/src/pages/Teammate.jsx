@@ -1,106 +1,88 @@
 
-import React, { useState } from "react";
-import "../styles/Teammate.css";
-import { toast } from "react-hot-toast";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { FiArrowLeft } from "react-icons/fi";
+import DashboardLayout from "../components/DashboardLayout";
+import api from "../axios.js";
+import toast from "react-hot-toast";
 
 function Teammate() {
-  const [projectName, setProjectName] = useState("");
-  const [projectId, setProjectId] = useState("");
-  const [projectLink, setProjectLink] = useState("");
+  const [projectCode, setProjectCode] = useState("");
+  const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleSubmit = (e) => {
+  const handleJoinProject = async (e) => {
     e.preventDefault();
 
-    if (!projectName.trim() || !projectId.trim() || !projectLink.trim()) {
-      toast.alert("Please fill in all fields");
+    if (!projectCode.trim()) {
+      toast.error("Please enter the project invitation code.");
       return;
     }
 
-    console.log({
-      projectName,
-      projectId,
-      projectLink,
-    });
+    try {
+      setLoading(true);
 
-    toast.success("Project information submitted successfully!");
+      const token = localStorage.getItem("token");
+
+      const response = await api.post(
+        "/project/join",
+        {
+          project_code: projectCode.trim().toUpperCase(),
+        },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      toast.success("You joined the project successfully!");
+
+      navigate(`/ProjectDetails/${response.data.project.id}`);
+    } catch (error) {
+      toast.error(
+        error.response?.data?.message || "Could not join this project."
+      );
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
+    <DashboardLayout>
+      <div className="min-h-[80vh] flex items-center justify-center px-4">
+        <div className="w-full max-w-md bg-gray-800/60 border border-gray-700 rounded-2xl p-8 shadow-xl">
+          <h1 className="text-2xl font-bold text-white mb-2">
+            Join a Project
+          </h1>
 
-
- <div className="teammate-page">
-
-
-
-      <nav className="top-nav">
-        <h1 className="brand"><button
-  type="button"
-  onClick={() => navigate(-1)}
-  className="inline-flex items-center gap-2 mb-3 px-4 py-2.5 rounded-xl bg-white/[0.06] border border-white/10 text-gray-300 hover:bg-blue-500/10 hover:text-blue-400 hover:border-blue-500/30 transition-all duration-300"
->
-  <FiArrowLeft />
-  Back
-</button></h1>
-        <div className="role-label">
-          <span className="status-dot"></span>
-          TEAMMATE
-        </div>
-      </nav>
-
-      <main className="join-container">
-        <div className="join-card">
-          <div className="card-icon">👥</div>
-
-          <h1>Join a Project</h1>
-          <p className="subtitle">
-            Enter your project details to get started
+          <p className="text-gray-400 mb-6">
+            Enter the invitation code shared by your project leader.
           </p>
 
-          <form onSubmit={handleSubmit}>
-            <div className="form-group">
-              <label>Project Name</label>
-              <input
-                type="text"
-                placeholder="Enter project name..."
-                value={projectName}
-                onChange={(e) => setProjectName(e.target.value)}
-              />
-            </div>
+          <form onSubmit={handleJoinProject}>
+            <label className="block text-gray-300 text-sm mb-2">
+              Project Invitation Code
+            </label>
 
-            <div className="form-group">
-              <label>Project ID</label>
-              <input
-                type="text"
-                placeholder="Enter project ID..."
-                value={projectId}
-                onChange={(e) => setProjectId(e.target.value)}
-              />
-            </div>
+            <input
+              type="text"
+              value={projectCode}
+              onChange={(e) => setProjectCode(e.target.value)}
+              placeholder="PRJ-XXXXXXXX"
+              className="w-full bg-gray-900 border border-gray-700 rounded-xl px-4 py-3 text-white outline-none focus:border-blue-500 mb-5"
+            />
 
-            <div className="form-group">
-              <label>Project Link</label>
-              <input
-                type="url"
-                placeholder="Paste project link..."
-                value={projectLink}
-                onChange={(e) => setProjectLink(e.target.value)}
-              />
-            </div>
-
-            <button type="submit" className="join-btn">
-              Join Project <span>→</span>
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-blue-600 hover:bg-blue-700 disabled:opacity-50 text-white font-semibold py-3 rounded-xl transition"
+            >
+              {loading ? "Joining..." : "Join Project"}
             </button>
           </form>
-
-          <p className="card-footer">
-            Make collaboration happen.
-          </p>
         </div>
-      </main>
-    </div>
+      </div>
+    </DashboardLayout>
   );
 }
 

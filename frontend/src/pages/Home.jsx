@@ -1,4 +1,5 @@
-
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import { Link } from "react-router-dom";
 import {
   FiCheckCircle,
@@ -11,6 +12,17 @@ import {
 } from "react-icons/fi";
 
 function Home() {
+  const location = useLocation();
+
+useEffect(() => {
+  if (location.hash === "#features") {
+    setTimeout(() => {
+      document.getElementById("features")?.scrollIntoView({
+        behavior: "smooth",
+      });
+    }, 150);
+  }
+}, [location]);
   return (
     <div className="min-h-screen overflow-hidden bg-[#0b1220] text-white">
 
@@ -21,7 +33,7 @@ function Home() {
             <FiLayers className="text-2xl text-white" />
           </div>
           <span className="text-xl font-bold tracking-wide">
-            Project<span className="text-blue-400">Hub</span>
+            P<span className="text-blue-400">M</span>
           </span>
         </Link>
 
@@ -172,7 +184,7 @@ function Home() {
       </header>
 
       {/* Features Section */}
-      <section className="relative border-t border-white/5 bg-[#0e1728] py-24">
+      <section  id="features" className="relative border-t border-white/5 bg-[#0e1728] py-24">
         <div className="mx-auto max-w-7xl px-6">
           <div className="mx-auto mb-16 max-w-2xl text-center">
             <span className="text-sm font-semibold uppercase tracking-widest text-blue-400">
@@ -254,11 +266,11 @@ function Home() {
       <footer className="border-t border-white/10 bg-[#080e19] py-8">
         <div className="mx-auto flex max-w-7xl flex-col items-center justify-between gap-4 px-6 text-center md:flex-row">
           <Link to="/" className="text-lg font-bold">
-            Project<span className="text-blue-400">Hub</span>
+            Project<span className="text-blue-400">Management</span>
           </Link>
 
           <p className="text-sm text-gray-500">
-            © {new Date().getFullYear()} ProjectHub. All rights reserved.
+            © {new Date().getFullYear()} PM. All rights reserved.
           </p>
 
           <div className="flex gap-5 text-sm text-gray-400">

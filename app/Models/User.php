@@ -30,4 +30,11 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+
+    public function joinedProjects()
+{
+    return $this->belongsToMany(Project::class);
+}
+
 }

@@ -75,7 +75,7 @@ export default function Register() {
           </div>
 
           <span className="text-2xl font-bold text-white">
-            Project<span className="text-blue-400">Hub</span>
+            P<span className="text-blue-400">M</span>
           </span>
         </Link>
 
@@ -92,7 +92,7 @@ export default function Register() {
             </h1>
 
             <p className="text-gray-400 text-sm">
-              Join ProjectHub and start managing your projects.
+              Join PM and start managing your projects.
             </p>
           </div>
 
@@ -214,7 +214,7 @@ export default function Register() {
         </div>
 
         <p className="text-center text-gray-500 text-xs mt-6">
-          © {new Date().getFullYear()} ProjectHub. All rights reserved.
+          © {new Date().getFullYear()} PM. All rights reserved.
         </p>
       </div>
     </div>

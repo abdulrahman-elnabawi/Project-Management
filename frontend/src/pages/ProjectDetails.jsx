@@ -10,6 +10,7 @@ import {
   FiCheckCircle,
   FiClock,
   FiList,
+  FiCopy,
   FiFileText,
   FiAlertCircle,
 } from "react-icons/fi";
@@ -67,6 +68,14 @@ export default function ProjectDetails() {
         return "Unknown";
     }
   };
+  const handleCopyCode = async () => {
+  try {
+    await navigator.clipboard.writeText(projectDetails.project_code);
+    toast.success("Invitation code copied!");
+  } catch (error) {
+    toast.error("Could not copy the invitation code.");
+  }
+};
 
   if (loading) {
     return (
@@ -161,6 +170,33 @@ export default function ProjectDetails() {
             </div>
           </div>
         </div>
+{/* Project Invitation Code */}
+{projectDetails.is_leader && projectDetails.project_code && (
+  <div className="bg-blue-500/10 border border-blue-400/20 rounded-2xl p-5 mb-8">
+    <div className="flex items-center gap-2 text-blue-400 text-sm mb-3">
+      <FiFolder />
+      Project Invitation Code
+    </div>
+
+    <div className="flex items-center gap-3">
+      <span className="text-white font-bold tracking-wider text-lg">
+        {projectDetails.project_code}
+      </span>
+
+      <button
+        onClick={handleCopyCode}
+        className="p-2 rounded-lg bg-blue-500/20 hover:bg-blue-500/30 text-blue-400 transition"
+        title="Copy invitation code"
+      >
+        <FiCopy />
+      </button>
+    </div>
+
+    <p className="text-gray-400 text-xs mt-3">
+      Share this code with teammates to let them join your project.
+    </p>
+  </div>
+)}
 
         {/* Tasks Section */}
         <div className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
