@@ -39,13 +39,9 @@ export default function Register() {
         password,
       });
 
-      const token = response.data.token;
-
-      if (token) {
-        localStorage.setItem("token", token);
-      }
-
-      navigate("/Login");
+     navigate("/verify-email", {
+  state: { email },
+});
     } catch (error) {
       const errorMessage =
         error.response?.data?.message ||
