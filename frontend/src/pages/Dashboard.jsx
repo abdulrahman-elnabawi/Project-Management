@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import DashboardLayout from "../components/DashboardLayout";
 import { FiShoppingCart, FiUsers, FiArrowRight } from "react-icons/fi";
 import { GoProject } from "react-icons/go";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import api from "../axios";
 
 export default function Dashboard() {
@@ -85,9 +85,9 @@ export default function Dashboard() {
                     {stats.projects_Count}
                   </h2>
 
-                  <p className="text-blue-300 text-sm mt-3">
+                  <Link to="/projects" className="text-blue-300 text-sm mt-3">
                     Projects in your workspace
-                  </p>
+                  </Link>
                 </div>
 
                 <div className="w-16 h-16 rounded-2xl bg-blue-500/20
@@ -113,9 +113,9 @@ export default function Dashboard() {
                     {stats.tasks_Count}
                   </h2>
 
-                  <p className="text-green-300 text-sm mt-3">
+                  <Link to="/tasks" className="text-green-300 text-sm mt-3">
                     Tasks in your workspace
-                  </p>
+                  </Link>
                 </div>
 
                 <div className="w-16 h-16 rounded-2xl bg-green-500/20

@@ -15,10 +15,11 @@ import EditTask from "./pages/EditTask";
 import ProjectDetails from "./pages/ProjectDetails";
 import Teammate from "./pages/Teammate";
 import ChooseRole from "./pages/ChooseRole";
+import VerifyEmail from "./pages/VerifyEmail";
 function Layout() {
   const location =useLocation();
   //show navbar only on login and register page
-  const showNavbar = ["/", "/Login", "/Register"].includes(location.pathname);
+const showNavbar = ["/", "/Login", "/Register"].includes(location.pathname);
   return (
     <>
      {showNavbar && <Navbar /> } 
@@ -76,12 +77,20 @@ function Layout() {
               <EditTask />
             </ProtectedRoute>} />
 
+            <Route path="/verify-email" element={
+               <ProtectedRoute>
+              <VerifyEmail />
+              </ProtectedRoute>
+              } />
+
       {/* Project Details Route */}
         <Route path='/ProjectDetails/:id'
             element={
             <ProtectedRoute>
               <ProjectDetails />
             </ProtectedRoute>} />
+
+            
 
 {/* Teammate Route */}
             <Route path='/Projects/ChooseRole/Teammate'

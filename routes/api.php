@@ -15,10 +15,12 @@ Route::get('/user', function (Request $request) {
 Route::apiResource('project',ProjectController::class)->middleware('auth:sanctum');
 Route::apiResource('task',TaskController::class)->middleware('auth:sanctum');
 Route::post('/register',[AouthController::class ,'register']); 
+Route::post('/verify-email', [AouthController::class, 'verifyEmail']);
 Route::post('/login',[AouthController::class ,'login']); 
 Route::post('/logout',[AouthController::class ,'logout'])->middleware('auth:sanctum'); 
 Route::get('/dashboard_stats',[DashboardController::class ,'stats'])->middleware('auth:sanctum');
 Route::middleware('auth:sanctum')->post('/project/join', [ProjectController::class, 'join']);
 
- 
+
+
  
