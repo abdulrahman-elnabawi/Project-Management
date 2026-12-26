@@ -35,13 +35,24 @@ class AouthController extends Controller
             'email_verification_expires_at' => now()->addMinutes(10),
         ]);
 
-        Mail::raw(
-            "Your PM verification code is: {$code}\n\nThis code expires in 10 minutes.",
-            function ($message) use ($user) {
-                $message->to($user->email)
-                    ->subject('PM Email Verification');
-            }
-        );
+// make otp on the server
+
+if (app()->environment('local')) {
+    logger("Verification code for {$user->email}: {$code}");
+} else {
+    Mail::raw("Your PM verification code is: {$code}\n\nThis code expires in 10 minutes.", function($message) use ($user) {
+        $message->to($user->email)->subject('PM Email Verification');
+    });
+}
+
+
+        // Mail::raw(
+        //     "Your PM verification code is: {$code}\n\nThis code expires in 10 minutes.",
+        //     function ($message) use ($user) {
+        //         $message->to($user->email)
+        //             ->subject('PM Email Verification');
+        //     }
+        // );
 
         return response()->json([
             'message' => 'Verification code sent to your email.',
